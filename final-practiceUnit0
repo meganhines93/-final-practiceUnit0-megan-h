@@ -1,1 +1,159 @@
 
+// Dream Application: Billing Calendar Tool
+const input = require("readline-sync");
+
+// REST VALIDATION
+//Values, Data Types, and Operations: using variables like const/let, booleans, strings
+
+const restURL = input.question("Insert Rest URL: ");
+
+let restToken;
+let isValidToken = false;
+
+//Working with Loops: using a while loop to repeat a prompt unitl a valid input is provided
+while (!isValidToken) {
+    restToken = input.question("Insert Rest Token (numbers only, at least 6 digits): ");
+
+    let isAllNumbers = true;
+
+//for...of loop to iterate through each character in a string
+    for (const char of restToken) {
+        if (char < '0' || char > '9') {
+            isAllNumbers = false;
+        }
+    }
+// Control Structres and Logic: using if statements and (&&) operators to validate conditions
+    if (restToken.length >= 6 && isAllNumbers) {
+        isValidToken = true;
+    } else {
+        console.log("Invalid token. Must be at least 6 digits and numbers only.\n");
+    }
+}
+
+// ACTION VALIDATION
+let pickAnAction;
+let isValidAction = false;
+
+while (!isValidAction) {
+    pickAnAction = input.question(
+        "\nSelect an Action:\n1. Create New\n2. Add to Existing\n"
+    ).toLowerCase();
+
+    if (pickAnAction === "create new" || 
+        pickAnAction === "1") {
+        pickAnAction = "create new";
+        isValidAction = true;
+    } else if (pickAnAction === "add to existing" || 
+        pickAnAction === "2") {
+        pickAnAction = "add to existing";
+        isValidAction = true;
+    } else {
+        console.log("Invalid selection. Please choose 1 or 2.\n");
+    }
+}
+
+// CREATE NEW ACTION
+if (pickAnAction === "create new") {
+
+    let billingCycleType;
+    let isValidBillingCycle = false;
+
+    while (!isValidBillingCycle) {
+        billingCycleType = input.question(
+            "\nSelect a Billing Cycle Type:\n1. Monthly\n2. 4-4-5\n"
+        ).toLowerCase();
+
+        if (billingCycleType === "monthly" || 
+            billingCycleType === "1") {
+            billingCycleType = "monthly";
+            isValidBillingCycle = true;
+        } else if (billingCycleType === "4-4-5" || 
+            billingCycleType === "2") {
+            billingCycleType = "4-4-5";
+            isValidBillingCycle = true;
+        } else {
+            console.log("Invalid selection. Please choose 1 or 2.\n");
+        }
+    }
+
+    const calendarName = input.question("What is the calendar name?: ");
+
+    // GENERATE BILLING CYCLES
+    let billingCycles = [];
+
+    if (billingCycleType === "monthly") {
+        billingCycles = [
+            "2026/01/01 - 2026/01/31",
+            "2026/02/01 - 2026/02/28",
+            "2026/03/01 - 2026/03/31",
+            "2026/04/01 - 2026/04/30"
+        ];
+    } else if (billingCycleType === "4-4-5") {
+        billingCycles = [
+            "2026-01-01 - 2026-01-28",
+            "2026-01-29 - 2026-02-25",
+            "2026-02-26 - 2026-03-25"
+        ];
+    }
+
+    console.log("\nBilling Cycles:");
+    for (let i = 0; i < billingCycles.length; i++) {
+        console.log("Cycle " + (i + 1) + ":", billingCycles[i]);
+    }
+
+//Stringing Characters Together:  outputs that the calendar was created successfully and the amount of billing cycles added.
+    console.log(
+        `\nSuccessfully added Calendar "${calendarName}" with ${billingCycles.length} billing cycles created`
+    );
+}
+
+// ADD TO EXISTING ACTION
+else if (pickAnAction === "add to existing") {
+
+    const calendarId = input.question("What is the calendar ID?: ");
+
+    let billingCycleType;
+    let isValidBillingCycle = false;
+
+    while (!isValidBillingCycle) {
+        billingCycleType = input.question(
+            "\nSelect a Billing Cycle Type:\n1. Monthly\n2. 4-4-5\n"
+        ).toLowerCase();
+
+        if (billingCycleType === "monthly" || billingCycleType === "1") {
+            billingCycleType = "monthly";
+            isValidBillingCycle = true;
+        } else if (billingCycleType === "4-4-5" || billingCycleType === "2") {
+            billingCycleType = "4-4-5";
+            isValidBillingCycle = true;
+        } else {
+            console.log("Invalid selection. Please choose 1 or 2.\n");
+        }
+    }
+
+//Building Arrays: returns an array of billing cycles
+    let billingCycles = [];
+
+    if (billingCycleType === "monthly") {
+        billingCycles = [
+            "2026/01/01 - 2026/01/31",
+            "2026/02/01 - 2026/02/28",
+            "2026/03/01 - 2026/03/31",
+            "2026/04/01 - 2026/04/30"
+        ];
+    } else if (billingCycleType === "4-4-5") {
+        billingCycles = [
+            "2026/01/01 - 2026/01/28",
+            "2026/01/29 - 2026/02/25",
+            "2026/02/26 - 2026/03/25"
+        ];
+    }
+
+    console.log("\nAdding to Calendar ID:", calendarId);
+
+    //Using Arrays: array indexing and length property to access and display items
+
+    for (let i = 0; i < billingCycles.length; i++) {
+        console.log("Cycle " + (i + 1) + ":", billingCycles[i]);
+    }
+}
